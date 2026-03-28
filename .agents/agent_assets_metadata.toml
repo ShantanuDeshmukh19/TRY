@@ -1,0 +1,20 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "TgmzPp1EgR1Ro9KguXJFz"
+uri = "file://requirements.txt"
+type = "text"
+title = "ResQNet AI — Requirements"
+
+[[outputs]]
+id = "At255017VVylisbHQHu-4"
+uri = "file://README.md"
+type = "text"
+title = "ResQNet AI — README"
+
+[[outputs]]
+id = "wLZMIhJ-0Iy9OX_E6cuo3"
+uri = "file://DOCUMENTATION.md"
+type = "text"
+title = "ResQNet AI — Full Documentation"

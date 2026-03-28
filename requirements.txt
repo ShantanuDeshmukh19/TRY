@@ -1,0 +1,68 @@
+# ============================================================
+# ResQNet AI — Project Requirements
+# ============================================================
+# This is a Node.js project (not Python).
+# requirements.txt is provided here for reference only.
+# Actual dependencies are managed via pnpm (package manager).
+# ============================================================
+
+
+# ── SYSTEM REQUIREMENTS ─────────────────────────────────────
+
+Node.js         >= 18.0.0    (https://nodejs.org)
+pnpm            >= 8.0.0     (npm install -g pnpm)
+PostgreSQL      >= 14.0      (https://www.postgresql.org)
+Git             (any version) (https://git-scm.com)
+
+
+# ── ENVIRONMENT VARIABLES (create a .env file in root) ──────
+
+DATABASE_URL = postgresql://postgres:YOUR_PASSWORD@localhost:5432/resqnet
+GROQ_API_KEY = (optional — only needed for live AI features)
+
+
+# ── FRONTEND PACKAGES (artifacts/resqnet) ───────────────────
+
+react                     ^19.0.0
+react-dom                 ^19.0.0
+react-router-dom          ^7.5.0
+framer-motion             ^12.6.3
+leaflet                   ^1.9.4
+react-leaflet             ^5.0.0
+recharts                  ^2.15.3
+lucide-react              ^0.487.0
+@tanstack/react-query     ^5.74.4
+zod                       ^3.24.2
+axios                     ^1.8.4
+tailwindcss               ^4.1.3
+vite                      ^7.3.1
+
+
+# ── BACKEND PACKAGES (artifacts/api-server) ─────────────────
+
+express                   ^5.1.0
+drizzle-orm               ^0.41.0
+drizzle-zod               ^0.7.0
+pino                      ^9.6.0
+pino-http                 ^10.4.0
+cors                      ^2.8.5
+cookie-parser             ^1.4.7
+
+
+
+# ── QUICK START ─────────────────────────────────────────────
+#
+#  1. pnpm install
+#  2. Create .env file with DATABASE_URL
+#  3. pnpm --filter @workspace/db run push
+#  4. pnpm --filter @workspace/api-server run dev   (terminal 1)
+#  5. pnpm --filter @workspace/resqnet run dev       (terminal 2)
+#  6. Open http://localhost:<port shown in terminal>
+#
+# ── DEMO LOGIN CREDENTIALS ──────────────────────────────────
+#
+#  Citizen  →  citizen@resqnet.ai  /  demo123
+#  Rescuer  →  rescuer@resqnet.ai  /  demo123
+#  Admin    →  admin@resqnet.ai    /  demo123
+#
+# ============================================================

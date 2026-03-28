@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    {
+      "path": "./backend/db"
+    },
+    {
+      "path": "./frontend/api-client-react"
+    },
+    {
+      "path": "./shared/api-zod"
+    },
+    {
+      "path": "./backend/integrations-openai-ai-server"
+    }
+  ]
+}
