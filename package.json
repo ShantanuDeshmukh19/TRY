@@ -1,29 +1,49 @@
 {
-  "name": "workspace",
+  "name": "disaster-guard",
   "version": "0.0.0",
   "license": "MIT",
   "private": true,
   "type": "module",
-
   "scripts": {
-  "preinstall": "sh -c 'rm -f package-lock.json yarn.lock; case \"$npm_config_user_agent\" in pnpm/*) ;; *) echo \"Use pnpm instead\" >&2; exit 1 ;; esac'",
-  "build": "pnpm -r --if-present run build",
-  "typecheck:libs": "tsc --build",
-  "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck",
-  "start": "node backend/server.js",
-  "dev": "node backend/server.js"
-},
-
+    "dev": "vite --config frontend/vite.config.ts",
+    "dev:server": "node backend/server.js",
+    "start": "node backend/server.js",
+    "build": "vite build --config frontend/vite.config.ts",
+    "preview": "vite preview --config frontend/vite.config.ts",
+    "typecheck": "tsc --noEmit",
+    "codegen": "orval --config ./frontend/api-spec/orval.config.ts",
+    "db:push": "drizzle-kit push --config ./backend/db/drizzle.config.ts",
+    "db:push-force": "drizzle-kit push --force --config ./backend/db/drizzle.config.ts",
+    "hello": "tsx ./scripts/src/hello.ts"
+  },
   "dependencies": {
+    "@tanstack/react-query": "^5.90.21",
     "cors": "^2.8.6",
     "dotenv": "^17.3.1",
-    "express": "^5.2.1"
+    "drizzle-orm": "^0.45.1",
+    "drizzle-zod": "^0.8.3",
+    "express": "^5.2.1",
+    "openai": "^6.27.0",
+    "p-limit": "^7.3.0",
+    "p-retry": "^7.1.1",
+    "pg": "^8.20.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "zod": "^3.25.76"
   },
-
   "devDependencies": {
     "@rollup/rollup-win32-x64-msvc": "^4.60.0",
+    "@types/node": "^25.3.3",
+    "@types/pg": "^8.18.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.4",
+    "drizzle-kit": "^0.31.9",
     "lightningcss-win32-x64-msvc": "^1.32.0",
+    "orval": "^8.5.2",
     "prettier": "^3.8.1",
-    "typescript": "~5.9.2"
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.2",
+    "vite": "^7.3.0"
   }
 }
